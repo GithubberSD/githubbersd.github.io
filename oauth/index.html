@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Connecting… – ShortsQ</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../logo.svg" alt="" width="32" height="32">ShortsQ</a>
+</header>
+<main>
+<h1 id="title">Connecting your account…</h1>
+<p id="msg">You are being sent back to your own ShortsQ installation.</p>
+<p id="manual" hidden>Copy the full address of this page and paste it into ShortsQ under <em>Accounts</em>.</p>
+<noscript><p>JavaScript is off. Copy the full address of this page and paste it into ShortsQ under <em>Accounts</em>.</p></noscript>
+</main>
+<script>
+/*
+ * OAuth relay for self-hosted ShortsQ installations.
+ *
+ * Meta and TikTok only accept public HTTPS redirect addresses, while ShortsQ runs
+ * on a home network. After you approve access, the platform sends your browser
+ * here. This page stores nothing and sends nothing anywhere: it only forwards your
+ * browser to your own installation, whose address is part of the "state" value
+ * that your installation created. Only private addresses are allowed as targets
+ * (localhost, private IP ranges, .lan/.local/.home.arpa/.internal names).
+ */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var state = params.get("state") || "";
+  function manual(text) {
+    document.getElementById("title").textContent = "Almost done";
+    document.getElementById("msg").textContent = text;
+    document.getElementById("manual").hidden = false;
+  }
+  var dot = state.lastIndexOf(".");
+  if (dot < 0) return manual("This link does not say where your ShortsQ installation is.");
+  var target;
+  try {
+    var b64 = state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    target = new URL(atob(b64));
+  } catch (e) {
+    return manual("This link does not contain a valid ShortsQ address.");
+  }
+  var h = target.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  var ok = target.protocol === "https:" && !target.username && !target.password && (
+    h === "localhost" || h === "127.0.0.1" || h === "::1" ||
+    /^10\.\d+\.\d+\.\d+$/.test(h) ||
+    /^192\.168\.\d+\.\d+$/.test(h) ||
+    /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(h) ||
+    /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+$/.test(h) ||  // Tailscale
+    /\.(lan|local|home\.arpa|internal|localhost)$/.test(h) ||
+    /\.ts\.net$/.test(h)
+  );
+  if (!ok) return manual("For your safety this page only forwards to an address on your own network.");
+  var dest = target.origin + "/oauth/callback" + window.location.search;
+  window.location.replace(dest);
+})();
+</script>
+</body>
+</html>
