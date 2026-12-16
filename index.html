@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShortsQ – schedule short videos to YouTube, Instagram and TikTok</title>
+<meta name="description" content="ShortsQ is a self-hosted tool for scheduling short-form videos to YouTube Shorts, Instagram Reels and TikTok.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32">ShortsQ</a>
+  <nav><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</header>
+<main>
+<h1>Schedule your short videos, once, for every platform.</h1>
+<p class="lead">ShortsQ is a self-hosted application that lets a creator plan and automatically publish short-form videos to their own YouTube Shorts, Instagram Reels and TikTok accounts at a chosen time.</p>
+
+<h2>What ShortsQ does</h2>
+<ul>
+  <li><strong>Plan posts.</strong> Upload a vertical video, write a title, caption and tags, and choose when it should go live.</li>
+  <li><strong>Publish on schedule.</strong> At the scheduled time ShortsQ uploads the video to the accounts you connected, using each platform's official API.</li>
+  <li><strong>Per-platform settings.</strong> Adjust the title, description, privacy setting, thumbnail or first comment for each platform.</li>
+  <li><strong>Track status.</strong> See whether each upload succeeded and open the published video.</li>
+</ul>
+
+<h2>How ShortsQ uses your Google account</h2>
+<div class="card">
+<p>When you connect a YouTube channel, ShortsQ asks Google for permission to:</p>
+<ul>
+  <li><code>youtube.upload</code> – upload the videos you scheduled to your channel;</li>
+  <li><code>youtube.force-ssl</code> – read your channel's name and ID so you can see which channel is connected, set a custom thumbnail on a video you published through ShortsQ, and post the optional first comment you wrote under it.</li>
+</ul>
+<p>ShortsQ only acts on content you created in ShortsQ. It does not read, change or delete your other videos, comments or playlists. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+</div>
+
+<h2>Self-hosted and private</h2>
+<p>ShortsQ is not a hosted cloud service. Each installation runs on its owner's own hardware inside their home network and is only reachable from that network, behind a login. Videos, post data and platform access tokens are stored on that machine only; tokens are encrypted at rest. ShortsQ has no advertising, no analytics and no third-party trackers, and this website sets no cookies.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests about ShortsQ or your data: <a href="mailto:hello.shortsq@gmail.com">hello.shortsq@gmail.com</a>.</p>
+</main>
+<footer>
+  <a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
+  <p>ShortsQ &middot; Contact: <a href="mailto:hello.shortsq@gmail.com">hello.shortsq@gmail.com</a></p>
+</footer>
+</body>
+</html>
